@@ -6,14 +6,13 @@ This module only reads the filesystem. It never moves or changes anything.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List, Union
 
 
 class DirectoryError(Exception):
     """Raised when the chosen directory is missing, invalid or unreadable."""
 
 
-def validate_directory(path_text: Union[str, Path]) -> Path:
+def validate_directory(path_text: str | Path) -> Path:
     """Turn user input into a safe, absolute directory path."""
     path = Path(path_text).expanduser()
     if not path.exists():
@@ -23,7 +22,7 @@ def validate_directory(path_text: Union[str, Path]) -> Path:
     return path.resolve()
 
 
-def scan_directory(directory: Path, include_hidden: bool = False) -> List[Path]:
+def scan_directory(directory: Path, include_hidden: bool = False) -> list[Path]:
     """Return direct child files, sorted by name; skip folders and symlinks."""
     try:
         entries = list(directory.iterdir())

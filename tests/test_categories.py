@@ -1,7 +1,10 @@
 import unittest
 
 from smart_file_organizer.categories import (
-    DEFAULT_CATEGORY, all_category_names, get_category)
+    DEFAULT_CATEGORY,
+    all_category_names,
+    get_category,
+)
 
 
 class GetCategoryTests(unittest.TestCase):
