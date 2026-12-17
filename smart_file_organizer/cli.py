@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
-from typing import List, Optional
 
 from . import __version__
 from .categories import all_category_names
@@ -57,7 +56,7 @@ def print_summary(summary: Summary) -> None:
             print(f"  {move.source.name}: {reason}")
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         root = validate_directory(args.directory)

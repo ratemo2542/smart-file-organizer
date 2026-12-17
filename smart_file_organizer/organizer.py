@@ -6,7 +6,6 @@ import shutil
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Set, Tuple
 
 from .categories import get_category
 
@@ -27,14 +26,14 @@ class Move:
 class Summary:
     """Outcome of execute_moves()."""
     dry_run: bool
-    moved: List[Move] = field(default_factory=list)
-    failed: List[Tuple[Move, str]] = field(default_factory=list)
+    moved: list[Move] = field(default_factory=list)
+    failed: list[tuple[Move, str]] = field(default_factory=list)
 
-    def counts_by_category(self) -> Dict[str, int]:
+    def counts_by_category(self) -> dict[str, int]:
         return dict(Counter(move.category for move in self.moved))
 
 
-def unique_destination(destination: Path, reserved: Set[str]) -> Path:
+def unique_destination(destination: Path, reserved: set[str]) -> Path:
     """Choose a free destination without overwriting existing files."""
     candidate = destination
     counter = 1
@@ -46,10 +45,10 @@ def unique_destination(destination: Path, reserved: Set[str]) -> Path:
     return candidate
 
 
-def plan_moves(files: List[Path], root: Path) -> List[Move]:
+def plan_moves(files: list[Path], root: Path) -> list[Move]:
     """Plan all moves without touching the filesystem."""
-    moves: List[Move] = []
-    reserved: Set[str] = set()
+    moves: list[Move] = []
+    reserved: set[str] = set()
     for file_path in files:
         category = get_category(file_path)
         wanted = root / category / file_path.name
@@ -59,7 +58,7 @@ def plan_moves(files: List[Path], root: Path) -> List[Move]:
     return moves
 
 
-def execute_moves(moves: List[Move], dry_run: bool = False) -> Summary:
+def execute_moves(moves: list[Move], dry_run: bool = False) -> Summary:
     """Execute planned moves, or report them without filesystem changes."""
     summary = Summary(dry_run=dry_run)
     for move in moves:

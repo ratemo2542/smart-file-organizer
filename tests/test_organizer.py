@@ -5,10 +5,12 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from smart_file_organizer.cli import main
-from smart_file_organizer.organizer import (
-    execute_moves, plan_moves, unique_destination)
+from smart_file_organizer.organizer import execute_moves, plan_moves, unique_destination
 from smart_file_organizer.scanner import (
-    DirectoryError, scan_directory, validate_directory)
+    DirectoryError,
+    scan_directory,
+    validate_directory,
+)
 
 
 def make_files(root: Path, names):

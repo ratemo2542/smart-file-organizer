@@ -17,6 +17,7 @@ classifiers = [
     "Environment :: Console",
     "Topic :: Utilities",
 ]
+dependencies = []
 
 [project.scripts]
 smart-file-organizer = "smart_file_organizer.cli:main"

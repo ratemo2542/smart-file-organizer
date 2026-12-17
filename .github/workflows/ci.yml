@@ -26,7 +26,7 @@ jobs:
           cache: pip
       - name: Install project and quality tools
         run: |
-          python -m pip install --upgrade pip
+          python -m pip install --upgrade pip "setuptools>=84.1.0"
           python -m pip install -e .
           python -m pip install pytest ruff pip-audit
       - name: Check formatting and lint
@@ -37,4 +37,6 @@ jobs:
         run: |
           if [ -d tests ]; then pytest -q; else echo "No test directory found"; fi
       - name: Audit dependencies
-        run: pip-audit
+        # Audit this project, not the CI environment. pip-audit depends on
+        # filelock, and no patched filelock release supports Python 3.10.
+        run: pip-audit .
